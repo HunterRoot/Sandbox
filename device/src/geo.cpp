@@ -1,26 +1,36 @@
 #include <corecrt_math_defines.h>
 #include <cmath>
 
-void main() {
-    // This is a placeholder main function to ensure the code compiles.
-    // The actual implementation of haversineMeters is provided below.
-}
+// Returns the distance in meters between two GPS points, measured along the Earth's curved surface.
+// The four inputs are latitudes and longitudes in degrees, as a GPS gives them.
+double haversineMeters(double startLatitude, double startLongitude, double endLatitude, double endLongitude){
 
-double haversineMeters(double lat1, double lon1, double lat2, double lon2){
+    // Convert each coordinate from degrees to radians, because std::sin and std::cos expect radians.
+    // Multiplying by pi / 180 does the conversion (180 degrees = pi radians).
+    double startLatitudeRadians = startLatitude * M_PI / 180.0;
+    double startLongitudeRadians = startLongitude * M_PI / 180.0;
+    double endLatitudeRadians = endLatitude * M_PI / 180.0;
+    double endLongitudeRadians = endLongitude * M_PI / 180.0;
 
-    double lat1Rad = lat1 * M_PI / 180.0;
-    double lon1Rad = lon1 * M_PI / 180.0;
-    double lat2Rad = lat2 * M_PI / 180.0;
-    double lon2Rad = lon2 * M_PI / 180.0;
+    // How far apart the two points are north-south (latitude) and east-west (longitude), in radians.
+    double latitudeDifference = endLatitudeRadians - startLatitudeRadians;
+    double longitudeDifference = endLongitudeRadians - startLongitudeRadians;
 
-    double dLat = lat2Rad - lat1Rad;
-    double dLon = lon2Rad - lon1Rad;
+    // The core of the haversine formula: sin²(Δlatitude / 2) + cos(lat1) · cos(lat2) · sin²(Δlongitude / 2).
+    // Squaring is done by multiplying a value by itself.
+    // The cos terms shrink the east-west part, because lines of longitude get closer together away from the equator.
+    // The result is the square of half the straight-line distance between the points, on a sphere of radius 1.
+    double halfChordLengthSquared = std::sin(latitudeDifference / 2) * std::sin(latitudeDifference / 2) +
+               std::cos(startLatitudeRadians) * std::cos(endLatitudeRadians) *
+               std::sin(longitudeDifference / 2) * std::sin(longitudeDifference / 2);
 
-    double a = std::sin(dLat / 2) * std::sin(dLat / 2) +
-               std::cos(lat1Rad) * std::cos(lat2Rad) *
-               std::sin(dLon / 2) * std::sin(dLon / 2);
-    double c = 2 * std::atan2(std::sqrt(a), std::sqrt(1 - a));
+    // Turn that into the angle between the two points, measured from the center of the Earth, in radians.
+    // atan2 is used instead of asin because it stays accurate even when the points are very close or very far apart.
+    double centralAngle = 2 * std::atan2(std::sqrt(halfChordLengthSquared), std::sqrt(1 - halfChordLengthSquared));
 
+    // The Earth's average radius.
     const double earthRadiusMeters = 6371000; // Average radius of Earth in meters
-    return earthRadiusMeters * c;
+
+    // Arc length = radius × angle (in radians), which gives the distance along the surface in meters.
+    return earthRadiusMeters * centralAngle;
 }
