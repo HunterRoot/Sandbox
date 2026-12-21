@@ -1,0 +1,4 @@
+device/build/
+api/target/
+web/node_modules/
+web/dist/
