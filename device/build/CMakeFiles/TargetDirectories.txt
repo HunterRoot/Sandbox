@@ -1,0 +1,5 @@
+C:/Users/hunte/Projects/node-practice/trail-tracker/device/build/CMakeFiles/trail_core.dir
+C:/Users/hunte/Projects/node-practice/trail-tracker/device/build/CMakeFiles/trail_tests.dir
+C:/Users/hunte/Projects/node-practice/trail-tracker/device/build/CMakeFiles/RUN_TESTS.dir
+C:/Users/hunte/Projects/node-practice/trail-tracker/device/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/hunte/Projects/node-practice/trail-tracker/device/build/CMakeFiles/ZERO_CHECK.dir
