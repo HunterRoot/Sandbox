@@ -41,10 +41,23 @@ class RingBuffer
         };
         at(int i)
         {
-
+            if (i < 0 || i >= count)
+            {
+                throw std::out_of_range("Index out of range");
+            }
+            else
+            {
+                return buffer[(tail + i) % capacity];
+            }
         };
-        oldest(){};
-        newest(){};
+        oldest()
+        {
+            return at(0);
+        };
+        newest()
+        {
+            return at(count - 1);
+        };
     private:
         std::array<T, Capacity> buffer;
         size_t head;
