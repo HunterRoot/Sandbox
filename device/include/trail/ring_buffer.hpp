@@ -24,11 +24,11 @@ class RingBuffer
                 ++count;
             }
         };
-        size()
+        std::size_t& size()
         {
             return count;
         };
-        full()
+        bool full()
         {
             if (count == capacity)
             {
@@ -39,7 +39,7 @@ class RingBuffer
                 return false;
             }
         };
-        at(int i)
+        std::size_t& at(int i)
         {
             if (i < 0 || i >= count)
             {
@@ -50,11 +50,11 @@ class RingBuffer
                 return buffer[(tail + i) % capacity];
             }
         };
-        oldest()
+        std::size_t& oldest()
         {
             return at(0);
         };
-        newest()
+        std::size_t& newest()
         {
             return at(count - 1);
         };
