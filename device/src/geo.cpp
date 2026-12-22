@@ -1,5 +1,7 @@
-#include <corecrt_math_defines.h>
 #include <cmath>
+#include "trail/geo.hpp"
+
+constexpr double PI = 3.14159265358979323846;
 
 // Returns the distance in meters between two GPS points, measured along the Earth's curved surface.
 // The four inputs are latitudes and longitudes in degrees, as a GPS gives them.
@@ -7,10 +9,10 @@ double haversineMeters(double startLatitude, double startLongitude, double endLa
 
     // Convert each coordinate from degrees to radians, because std::sin and std::cos expect radians.
     // Multiplying by pi / 180 does the conversion (180 degrees = pi radians).
-    double startLatitudeRadians = startLatitude * M_PI / 180.0;
-    double startLongitudeRadians = startLongitude * M_PI / 180.0;
-    double endLatitudeRadians = endLatitude * M_PI / 180.0;
-    double endLongitudeRadians = endLongitude * M_PI / 180.0;
+    double startLatitudeRadians = startLatitude * PI / 180.0;
+    double startLongitudeRadians = startLongitude * PI / 180.0;
+    double endLatitudeRadians = endLatitude * PI / 180.0;
+    double endLongitudeRadians = endLongitude * PI / 180.0;
 
     // How far apart the two points are north-south (latitude) and east-west (longitude), in radians.
     double latitudeDifference = endLatitudeRadians - startLatitudeRadians;
@@ -29,7 +31,7 @@ double haversineMeters(double startLatitude, double startLongitude, double endLa
     double centralAngle = 2 * std::atan2(std::sqrt(halfChordLengthSquared), std::sqrt(1 - halfChordLengthSquared));
 
     // The Earth's average radius.
-    const double earthRadiusMeters = 6371000; // Average radius of Earth in meters
+    const double earthRadiusMeters = 6371008.8; // Average radius of Earth in meters
 
     // Arc length = radius × angle (in radians), which gives the distance along the surface in meters.
     return earthRadiusMeters * centralAngle;
